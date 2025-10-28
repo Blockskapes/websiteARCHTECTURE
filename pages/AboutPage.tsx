@@ -27,6 +27,15 @@ const coreValues = [
     { title: 'Client Satisfaction', description: 'Building long-term relationships through trust, excellence, and collaboration.' },
 ];
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    if (names.length === 0) return '';
+    const firstInitial = names[0][0] || '';
+    const lastInitial = names.length > 1 ? names[names.length - 1][0] || '' : '';
+    return `${firstInitial}${lastInitial}`.toUpperCase();
+};
+
+
 const AboutPage = () => {
     return (
         <div className="text-slate-700 dark:text-slate-300 pt-24">
@@ -39,9 +48,11 @@ const AboutPage = () => {
                 <div className="container mx-auto px-6">
                     <h2 className="font-poppins text-4xl font-bold text-center mb-16 text-slate-800 dark:text-white">Meet The Founders</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-                        {founders.map((founder) => (
+                        {founders.map((founder, index) => (
                             <div key={founder.name} className="flex flex-col sm:flex-row text-center sm:text-left gap-8">
-                                <img src={founder.imageUrl} alt={founder.name} className="w-48 h-48 object-cover rounded-full mx-auto sm:mx-0 flex-shrink-0 shadow-lg" loading="lazy" />
+                                <div className={`w-48 h-48 rounded-full mx-auto sm:mx-0 flex-shrink-0 shadow-lg flex items-center justify-center ${index % 2 === 0 ? 'bg-emerald-500 dark:bg-emerald-600' : 'bg-slate-700 dark:bg-slate-800'}`}>
+                                    <span className="text-white text-6xl font-bold font-poppins tracking-wider">{getInitials(founder.name)}</span>
+                                </div>
                                 <div>
                                     <h3 className="font-poppins text-2xl font-bold text-slate-800 dark:text-white">{founder.name}</h3>
                                     <p className="text-emerald-600 dark:text-emerald-400 font-semibold mb-3">{founder.role}</p>
